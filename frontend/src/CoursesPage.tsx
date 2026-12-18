@@ -1,11 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from './api';
-
-type Course = {
-  _id: string; title: string; category: string; instructor: string; shortDescription: string;
-  tuitionFee: number; capacity: number; enrolledCount: number;
-};
+import type { Course } from './types';
 
 export default function CoursesPage() {
   const [courses, setCourses] = useState<Course[] | null>(null);

@@ -23,7 +23,6 @@ export class EnrollmentsController {
     try {
       await this.db.transaction(async (session) => {
         if (await this.enrollments.exists(data).session(session)) throw duplicated;
-        // Atomic update: chỉ tăng khi còn chỗ
         const course = await this.courses.findOneAndUpdate(
           { _id: courseId, isHidden: false, $expr: { $lt: ['$enrolledCount', '$capacity'] } },
           { $inc: { enrolledCount: 1 } },

@@ -3,6 +3,9 @@ import { Toaster } from 'sonner';
 import { AuthProvider, ProtectedRoute, useAuth } from './auth';
 import AuthPage from './AuthPage';
 import CoursesPage from './CoursesPage';
+import CourseDetail from './CourseDetail';
+import MyCourses from './MyCourses';
+import AdminPage from './AdminPage';
 
 function Nav() {
   const { user, logout } = useAuth();
@@ -16,7 +19,6 @@ function Nav() {
   );
 }
 
-const Todo = ({ name }: { name: string }) => <p>TODO: {name}</p>;
 
 export default function App() {
   return (
@@ -28,12 +30,12 @@ export default function App() {
             <Route path="/" element={<CoursesPage />} />
             <Route path="/login" element={<AuthPage key="login" mode="login" />} />
             <Route path="/register" element={<AuthPage key="register" mode="register" />} />
-            <Route path="/courses/:id" element={<Todo name="Chi tiết và ghi danh" />} />
+            <Route path="/courses/:id" element={<CourseDetail />} />
             <Route element={<ProtectedRoute role="STUDENT" />}>
-              <Route path="/my-courses" element={<Todo name="Khóa học của tôi" />} />
+              <Route path="/my-courses" element={<MyCourses />} />
             </Route>
             <Route element={<ProtectedRoute role="ADMIN" />}>
-              <Route path="/admin" element={<Todo name="Quản lý khóa học và ghi danh" />} />
+              <Route path="/admin" element={<AdminPage />} />
             </Route>
           </Routes>
         </main>
