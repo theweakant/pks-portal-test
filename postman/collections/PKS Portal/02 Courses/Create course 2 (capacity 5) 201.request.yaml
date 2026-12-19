@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/courses"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "MOS Excel Specialist",
+      "category": "MOS",
+      "instructor": "Trần Thị B",
+      "shortDescription": "Luyện thi chứng chỉ Excel quốc tế",
+      "description": "Mô tả chi tiết: MOS Excel Specialist",
+      "tuitionFee": 1500000,
+      "capacity": 5
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", () => pm.response.to.have.status(201));
+      const b = pm.response.json(); const d = b.data !== undefined ? b.data : b;
+      pm.environment.set("course2Id", d._id || d.id);
+      pm.test("Đã lưu course2Id", () => pm.expect(pm.environment.get("course2Id")).to.be.ok);
+    language: text/javascript
+order: 2000

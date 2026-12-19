@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/courses"
+method: GET
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      const b = pm.response.json(); const d = b.data !== undefined ? b.data : b;
+      const list = Array.isArray(d) ? d : (d.items || d.data || []);
+      pm.test("Có ít nhất 1 khóa", () => pm.expect(list.length).to.be.above(0));
+    language: text/javascript
+order: 6000

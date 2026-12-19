@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "Học Viên Mới",
+      "email": "{{regEmail}}",
+      "password": "Student@123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 409", () => pm.response.to.have.status(409));
+      pm.test("JSON lỗi thống nhất {success,error{statusCode,message}}", () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error).to.have.property("statusCode"); pm.expect(b.error).to.have.property("message"); });
+    language: text/javascript
+order: 2000

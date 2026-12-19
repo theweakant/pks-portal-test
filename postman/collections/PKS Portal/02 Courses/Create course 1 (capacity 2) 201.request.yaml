@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/courses"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Co-op IT Thực Chiến",
+      "category": "Co-op IT",
+      "instructor": "Nguyễn Văn A",
+      "shortDescription": "Làm dự án thật cùng mentor",
+      "description": "Mô tả chi tiết: Co-op IT Thực Chiến",
+      "tuitionFee": 5000000,
+      "capacity": 2
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", () => pm.response.to.have.status(201));
+      const b = pm.response.json(); const d = b.data !== undefined ? b.data : b;
+      pm.environment.set("course1Id", d._id || d.id);
+      pm.test("Đã lưu course1Id", () => pm.expect(pm.environment.get("course1Id")).to.be.ok);
+    language: text/javascript
+order: 1000

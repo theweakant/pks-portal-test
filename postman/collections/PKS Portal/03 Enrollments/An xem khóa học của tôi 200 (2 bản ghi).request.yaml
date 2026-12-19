@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/enrollments/me"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{studentToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      const b = pm.response.json(); const d = b.data !== undefined ? b.data : b;
+      const list = Array.isArray(d) ? d : (d.items || d.data || []);
+      pm.test("An có đúng 2 ghi danh", () => pm.expect(list.length).to.eql(2));
+    language: text/javascript
+order: 6000

@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{baseUrl}}/enrollments/{{course1Id}}"
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{studentToken}}"
+scripts:
+  - type: afterResponse
+    code: pm.test("Status 201", () => pm.response.to.have.status(201));
+    language: text/javascript
+order: 1000

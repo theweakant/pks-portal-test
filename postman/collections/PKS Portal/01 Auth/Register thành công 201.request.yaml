@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "Học Viên Mới",
+      "email": "{{regEmail}}",
+      "password": "Student@123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: beforeRequest
+    code: pm.environment.set("regEmail", "student_" + Date.now() + "@pks.vn");
+    language: text/javascript
+  - type: afterResponse
+    code: pm.test("Status 201", () => pm.response.to.have.status(201));
+    language: text/javascript
+order: 1000

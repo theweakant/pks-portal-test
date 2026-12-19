@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/courses"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Khóa trái phép",
+      "category": "Test",
+      "instructor": "X",
+      "shortDescription": "x",
+      "description": "Mô tả chi tiết: Khóa trái phép",
+      "tuitionFee": 1000,
+      "capacity": 1
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{studentToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 403", () => pm.response.to.have.status(403));
+      pm.test("JSON lỗi thống nhất {success,error{statusCode,message}}", () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error).to.have.property("statusCode"); pm.expect(b.error).to.have.property("message"); });
+    language: text/javascript
+order: 4000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{baseUrl}}/enrollments/course/{{course1Id}}"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{studentToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 403", () => pm.response.to.have.status(403));
+      pm.test("JSON lỗi thống nhất {success,error{statusCode,message}}", () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error).to.have.property("statusCode"); pm.expect(b.error).to.have.property("message"); });
+    language: text/javascript
+order: 2000

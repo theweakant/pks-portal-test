@@ -1,0 +1,23 @@
+$kind: http-request
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "email": "an@pks.vn",
+      "password": "Student@123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      const b = pm.response.json(); const d = b.data !== undefined ? b.data : b;
+      pm.environment.set("studentToken", d.accessToken || d.access_token || d.token);
+      pm.test("Đã lưu studentToken", () => pm.expect(pm.environment.get("studentToken")).to.be.ok);
+    language: text/javascript
+order: 5000

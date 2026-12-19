@@ -1,11 +1,12 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
-import { JwtModule } from '@nestjs/jwt';
 import { MongooseModule } from '@nestjs/mongoose';
-import { AuthController } from './auth/auth.controller';
-import { CoursesController } from './courses/courses.controller';
-import { EnrollmentsController } from './enrollments/enrollments.controller';
-import { models } from './schemas';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { AuthModule } from './modules/auth/auth.module';
+import { CourseModule } from './modules/course/course.module';
+import { EnrollmentModule } from './modules/enrollment/enrollment.module';
+import { UserModule } from './modules/user/user.module';
 
 @Module({
   imports: [
@@ -14,16 +15,9 @@ import { models } from './schemas';
       inject: [ConfigService],
       useFactory: (c: ConfigService) => ({ uri: c.getOrThrow<string>('MONGODB_URI') }),
     }),
-    MongooseModule.forFeature(models),
-    JwtModule.registerAsync({
-      global: true,
-      inject: [ConfigService],
-      useFactory: (c: ConfigService) => ({
-        secret: c.getOrThrow<string>('JWT_SECRET'),
-        signOptions: { expiresIn: Number(c.get('JWT_EXPIRES_IN', 86400)) },
-      }),
-    }),
+    UserModule, AuthModule, CourseModule, EnrollmentModule,
   ],
-  controllers: [AuthController, CoursesController, EnrollmentsController],
+  controllers: [AppController],
+  providers: [AppService],
 })
 export class AppModule {}

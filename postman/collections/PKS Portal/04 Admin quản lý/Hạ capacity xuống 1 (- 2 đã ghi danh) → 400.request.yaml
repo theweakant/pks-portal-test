@@ -1,0 +1,23 @@
+$kind: http-request
+name: Hạ capacity xuống 1 (< 2 đã ghi danh) → 400
+url: "{{baseUrl}}/courses/{{course1Id}}"
+method: PATCH
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "capacity": 1
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 400", () => pm.response.to.have.status(400));
+      pm.test("JSON lỗi thống nhất {success,error{statusCode,message}}", () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error).to.have.property("statusCode"); pm.expect(b.error).to.have.property("message"); });
+    language: text/javascript
+order: 3000

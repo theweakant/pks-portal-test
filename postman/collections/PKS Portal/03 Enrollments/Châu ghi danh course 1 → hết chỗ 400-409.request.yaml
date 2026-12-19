@@ -1,0 +1,15 @@
+$kind: http-request
+name: Châu ghi danh course 1 → hết chỗ 400/409
+url: "{{baseUrl}}/enrollments/{{course1Id}}"
+method: POST
+auth:
+  type: bearer
+  credentials:
+    token: "{{student3Token}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status thuộc [400, 409]", () => pm.expect([400, 409]).to.include(pm.response.code));
+      pm.test("JSON lỗi thống nhất {success,error{statusCode,message}}", () => { const b = pm.response.json(); pm.expect(b.success).to.eql(false); pm.expect(b.error).to.have.property("statusCode"); pm.expect(b.error).to.have.property("message"); });
+    language: text/javascript
+order: 4000

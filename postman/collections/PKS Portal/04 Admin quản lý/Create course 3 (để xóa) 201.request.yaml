@@ -1,0 +1,30 @@
+$kind: http-request
+url: "{{baseUrl}}/courses"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "title": "Khóa học trống để xóa",
+      "category": "Test",
+      "instructor": "Admin",
+      "shortDescription": "Chưa có học viên",
+      "description": "Dùng test xóa thành công",
+      "tuitionFee": 100000,
+      "capacity": 5
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{adminToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", () => pm.response.to.have.status(201));
+      const b = pm.response.json(); const d = b.data !== undefined ? b.data : b;
+      pm.environment.set("course3Id", d._id || d.id);
+      pm.test("Đã lưu course3Id", () => pm.expect(pm.environment.get("course3Id")).to.be.ok);
+    language: text/javascript
+order: 10000

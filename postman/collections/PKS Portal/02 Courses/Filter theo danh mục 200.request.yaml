@@ -1,0 +1,16 @@
+$kind: http-request
+url: "{{baseUrl}}/courses?category=MOS"
+method: GET
+queryParams:
+  category: MOS
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      const b = pm.response.json(); const d = b.data !== undefined ? b.data : b;
+      const list = Array.isArray(d) ? d : (d.items || d.data || []);
+      pm.test("Chỉ gồm danh mục MOS", () => list.forEach(c => pm.expect(c.category).to.eql("MOS")));
+    language: text/javascript
+order: 8000

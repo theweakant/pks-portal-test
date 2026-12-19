@@ -1,0 +1,21 @@
+$kind: http-request
+name: Register student Bình (201/409)
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "fullName": "Trần Thị Bình",
+      "email": "binh@pks.vn",
+      "password": "Student@123"
+    }
+auth:
+  type: noauth
+scripts:
+  - type: afterResponse
+    code: pm.test("Status thuộc [201, 409]", () => pm.expect([201, 409]).to.include(pm.response.code));
+    language: text/javascript
+order: 3000

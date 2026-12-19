@@ -2,3 +2,19 @@ name: pks-local
 values:
   - key: baseUrl
     value: 'http://localhost:3000/api'
+  - key: adminToken
+    value: ''
+  - key: studentToken
+    value: ''
+  - key: student2Token
+    value: ''
+  - key: student3Token
+    value: ''
+  - key: course1Id
+    value: ''
+  - key: course2Id
+    value: ''
+  - key: course3Id
+    value: ''
+  - key: regEmail
+    value: ''
